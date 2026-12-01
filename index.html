@@ -2,18 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Play SWF File</title>
-  <!-- Load Ruffle Flash Emulator -->
-  <script src="https://unpkg.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play SWF on GitHub Pages</title>
+  <!-- Load Ruffle from jsDelivr (often more reliable on GitHub Pages than unpkg) -->
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #111;
+    }
+    #flash-container {
+      width: 700px;
+      height: 500px;
+    }
+  </style>
 </head>
 <body>
 
-  <object data="the_last_white_blood_cell.swf"
-    type="application/x-shockwave-flash" width="700" height="500">
-    <param name="movie" value="the_last_white_blood_cell.swf" />
-    <param name="quality" value="high" />
-    <p>Your browser cannot play this Flash content.</p>
-  </object>
+  <div id="flash-container"></div>
+
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.addEventListener("load", () => {
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      player.style.width = "100%";
+      player.style.height = "100%";
+
+      const container = document.getElementById("flash-container");
+      container.appendChild(player);
+
+      // IMPORTANT: Match exact uppercase/lowercase spelling of your file in GitHub!
+      player.load("./the_last_white_blood_cell.swf");
+    });
+  </script>
 
 </body>
 </html>
